@@ -1,5 +1,17 @@
 # Qwen3-ForcedAligner-0.6B ONNX 导出脚本
 
+## [INT8 量化版](https://github.com/nihaina/Qwen3-ForcedAligner-0.6B-onnx/releases/tag/v1.2.0)
+
+基于 Qwen 官方 Qwen3-ForcedAligner-0.6B 权重及本仓库 v1.1.0 FP32 图转换。下载两个 7z 分卷，从 .001 开始解压。请将 `forced_aligner.int8.onnx` 和 `forced_aligner.int8.onnx.data` 放在同一目录，保留原文件名。分词器使用本次发布的六个配置和词表文件。
+
+线性层使用动态 INT8 量化，嵌入表按行量化。参考录音 26 个时间标记的类别与 FP32 一致，随机输入的时间标记有差异。量化会改变部分结果。
+
+[官方来源](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B) · [许可与源码](https://github.com/nihaina/Qwen3-ForcedAligner-0.6B-onnx)
+
+使用 Python 3.12 运行 `python tools/quantize_int8.py fp32/forced_aligner.onnx int8/forced_aligner.int8.onnx`。输入为本仓库 v1.1.0 发布的官方导出图及同名外部权重，脚本在转换前核对输入摘要。
+
+## FP32 导出参考
+
 将官方 [`Qwen/Qwen3-ForcedAligner-0.6B`](https://modelscope.cn/models/Qwen/Qwen3-ForcedAligner-0.6B) 权重导出为 ONNX，并与官方 PyTorch 推理结果比较。脚本适用于 `qwen-asr==0.0.6` 使用的原版权重；名称带 `-hf` 的 Transformers 原生权重采用另一套实现，不能直接用于本脚本。
 
 ## 准备环境
@@ -70,7 +82,7 @@ python tools/verify_qwen3_forced_aligner_onnx.py --model build/official --onnx b
 
 ## 下载已导出的模型
 
-在 [最新 Release](https://github.com/nihaina/Qwen3-ForcedAligner-0.6B-onnx/releases/latest) 下载全部 `forced_aligner-onnx-fp32.7z.001` 等分卷及 `SHA256SUMS.txt`，放在同一目录。安装 7-Zip 后，从第一卷解压：
+在 [最新 Release](https://github.com/nihaina/Qwen3-ForcedAligner-0.6B-onnx/releases/tag/v1.1.0) 下载全部 `forced_aligner-onnx-fp32.7z.001` 等分卷及 `SHA256SUMS.txt`，放在同一目录。安装 7-Zip 后，从第一卷解压：
 
 ```text
 7z x forced_aligner-onnx-fp32.7z.001
